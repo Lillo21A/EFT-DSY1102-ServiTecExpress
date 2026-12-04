@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.servitec.express.servitecexpress.controller.MainController"
+            prefWidth="1120" prefHeight="680" style="-fx-font-family: 'Segoe UI';">
+
+  <top>
+    <VBox spacing="8" style="-fx-background-color: #1E293B; -fx-padding: 15;">
+      <Label text="ServiTec Express — Gestión de Taller y Reparaciones"
+             style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+      <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filtro en tiempo real:" style="-fx-text-fill: #CBD5E1;"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar por código, marca, modelo, cliente o estado..."
+                   prefWidth="420"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="+ Nuevo Cliente" onAction="#abrirFormularioCliente"
+                style="-fx-background-color: #0EA5E9; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      </HBox>
+    </VBox>
+  </top>
+
+  <left>
+    <VBox spacing="10" prefWidth="360" style="-fx-background-color: #F8FAFC; -fx-border-color: #CBD5E1; -fx-border-width: 0 1 0 0;">
+      <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+      <Label text="Datos del Equipo" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+      <GridPane hgap="8" vgap="8">
+        <Label text="Código (ABC1234):" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: ABC1234" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Cliente:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbCliente" prefWidth="200" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo Equipo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbTipoEquipo" prefWidth="200" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Marca:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMarca" promptText="Ej: Lenovo, ASUS, HP" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Modelo:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtModelo" promptText="Ej: ThinkPad T14" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Estado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="200" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblDato1" text="Tipo Falla:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbDato1" prefWidth="200" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblDato2" text="Horas Batería (2-15):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <StackPane GridPane.rowIndex="7" GridPane.columnIndex="1">
+          <TextField fx:id="txtHorasBateria" promptText="Ej: 6"/>
+          <ComboBox fx:id="cmbDato2" prefWidth="200" visible="false" managed="false"/>
+        </StackPane>
+      </GridPane>
+
+      <Label text="Descripción del problema:"/>
+      <TextArea fx:id="txtProblema" prefRowCount="2" wrapText="true" promptText="Detalle de la falla..."/>
+
+      <CheckBox fx:id="chkMantenimiento" text="Incluir limpieza y pasta térmica (+$12.000)"/>
+      <Label fx:id="lblCostoEstimado" text="Costo Estimado: $0"
+             style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F766E;"/>
+
+      <HBox spacing="8">
+        <Button text="Registrar" onAction="#guardarEquipo" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                style="-fx-background-color: #16A34A; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Actualizar" onAction="#actualizarEquipo" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold;"/>
+      </HBox>
+      <HBox spacing="8">
+        <Button text="Avanzar Estado" onAction="#avanzarEstadoEquipo" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <Button text="Mantenimiento" onAction="#ejecutarMantenimiento" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+      </HBox>
+      <HBox spacing="8">
+        <Button text="Eliminar" onAction="#eliminarEquipo" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                style="-fx-background-color: #DC2626; -fx-text-fill: white;"/>
+        <Button text="Limpiar" onAction="#limpiarFormulario" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+      </HBox>
+    </VBox>
+  </left>
+
+  <center>
+    <VBox spacing="10">
+      <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+      <TableView fx:id="tblEquipos" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>
+          <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+          <TableColumn fx:id="colMarcaModelo" text="Marca / Modelo" prefWidth="150"/>
+          <TableColumn fx:id="colCliente" text="Cliente" prefWidth="150"/>
+          <TableColumn fx:id="colDetalle" text="Especificación" prefWidth="175"/>
+          <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+          <TableColumn fx:id="colCosto" text="Costo Est." prefWidth="95"/>
+        </columns>
+      </TableView>
+      <Label fx:id="lblBarraEstado" text="Listo." style="-fx-text-fill: #475569;"/>
+    </VBox>
+  </center>
+</BorderPane>
