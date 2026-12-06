@@ -32,6 +32,7 @@ CREATE TABLE equipo (
                         tipo_almacenamiento VARCHAR(20) NULL,
     -- Clave foránea hacia cliente
                         rut_cliente VARCHAR(12) NOT NULL,
+                        CONSTRAINT chk_horas_bateria CHECK (horas_bateria IS NULL OR horas_bateria BETWEEN 2 AND 15),
                         PRIMARY KEY (codigo),
                         CONSTRAINT fk_equipo_cliente
                             FOREIGN KEY (rut_cliente) REFERENCES cliente(rut)
@@ -41,10 +42,10 @@ CREATE TABLE equipo (
 
 -- Datos iniciales de prueba para verificar carga en TableView
 INSERT INTO cliente (rut, nombre_completo, telefono, correo) VALUES
-                                                                 ('21345678-9', 'Ariel Lillo Soler', '987654321', 'ariel.lillo@duocuc.cl'),
-                                                                 ('20987654-3', 'Carlos Arias Muñoz', '912345678', 'carlos.arias@duocuc.cl');
+                                                                 ('21345678-4', 'Camila Rojas Fuentes', '987654321', 'camila.rojas@example.cl'),
+                                                                 ('20987654-K', 'Matías Pérez Soto', '912345678', 'matias.perez@example.cl');
 
 INSERT INTO equipo (codigo, tipo_equipo, marca, modelo, descripcion_problema, estado, tipo_falla, horas_bateria, tipo_gabinete, tipo_gpu, sistema_operativo, tipo_almacenamiento, rut_cliente) VALUES
-                                                                                                                                                                                                   ('ABC1234', 'Notebook', 'Lenovo', 'IdeaPad Gaming 3', 'Pantalla trizada tras caída', 'Recibido', 'pantalla', 6, NULL, NULL, NULL, NULL, '21345678-9'),
-                                                                                                                                                                                                   ('XYZ5678', 'PC de escritorio', 'ASUS', 'Custom Tower', 'Sobrecalentamiento al jugar', 'Presupuestado', NULL, NULL, 'torre', 'dedicada', NULL, NULL, '20987654-3'),
-                                                                                                                                                                                                   ('AIO2026', 'All-in-One', 'HP', 'Pavilion 24', 'Inicio lento del sistema', 'En reparación', NULL, NULL, NULL, NULL, 'Windows', 'SSD', '21345678-9');
+                                                                                                                                                                                                   ('ABC1234', 'Notebook', 'Lenovo', 'IdeaPad Gaming 3', 'Pantalla trizada tras caída', 'Recibido', 'pantalla', 6, NULL, NULL, NULL, NULL, '21345678-4'),
+                                                                                                                                                                                                   ('XYZ5678', 'PC de escritorio', 'ASUS', 'Custom Tower', 'Sobrecalentamiento al jugar', 'Presupuestado', NULL, NULL, 'torre', 'dedicada', NULL, NULL, '20987654-K'),
+                                                                                                                                                                                                   ('AIO2026', 'All-in-One', 'HP', 'Pavilion 24', 'Inicio lento del sistema', 'En reparación', NULL, NULL, NULL, NULL, 'Windows', 'SSD', '21345678-4');
