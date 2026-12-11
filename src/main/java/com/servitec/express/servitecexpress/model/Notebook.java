@@ -3,8 +3,8 @@ package com.servitec.express.servitecexpress.model;
 import com.servitec.express.servitecexpress.exception.ValidacionException;
 
 public class Notebook extends Equipo {
-    private String tipoFalla;   // pantalla, batería, teclado u otra
-    private int horasBateria;   // de 2 a 15
+    private String tipoFalla;
+    private int horasBateria;
 
     public Notebook(String codigo, String marca, String modelo, String descripcionProblema,
                     EstadoReparacion estado, Cliente cliente, String tipoFalla, int horasBateria)
@@ -30,7 +30,7 @@ public class Notebook extends Equipo {
         this.horasBateria = horasBateria;
     }
 
-    // C2: Base $30.000 + ajuste según tipo de falla (Polimorfismo por sobreescritura - IE 1.5.1)
+
     @Override
     public double calcularCostoEstimado() {
         double base = 30000.0;

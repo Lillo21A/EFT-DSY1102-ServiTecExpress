@@ -16,7 +16,7 @@ public class ClienteFormController {
     @FXML private TextField txtCorreo;
 
     private TallerRepository repository;
-    private Cliente clienteCreado; // Se transfiere al controlador principal al cerrar (IE 2.6.1)
+    private Cliente clienteCreado;
 
     public void setRepository(TallerRepository repository) {
         this.repository = repository;

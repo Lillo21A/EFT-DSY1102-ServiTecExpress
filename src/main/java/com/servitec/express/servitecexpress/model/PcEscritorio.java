@@ -3,8 +3,8 @@ package com.servitec.express.servitecexpress.model;
 import com.servitec.express.servitecexpress.exception.ValidacionException;
 
 public class PcEscritorio extends Equipo {
-    private String tipoGabinete; // torre, mini o compacto
-    private String tipoGpu;      // integrada o dedicada
+    private String tipoGabinete;
+    private String tipoGpu;
 
     public PcEscritorio(String codigo, String marca, String modelo, String descripcionProblema,
                         EstadoReparacion estado, Cliente cliente, String tipoGabinete, String tipoGpu)
@@ -30,7 +30,7 @@ public class PcEscritorio extends Equipo {
         this.tipoGpu = tipoGpu.trim().toLowerCase();
     }
 
-    // C2: Base $25.000 + $30.000 si la tarjeta de video es dedicada
+    
     @Override
     public double calcularCostoEstimado() {
         double base = 25000.0;

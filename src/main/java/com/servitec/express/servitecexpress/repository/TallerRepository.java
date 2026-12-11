@@ -8,9 +8,9 @@ import com.servitec.express.servitecexpress.model.Equipo;
 
 import java.util.List;
 
-// Centraliza el acceso a datos: el Controlador SOLO interactúa con esta clase (IE 2.7.1 / IE 3.4.1)
+
 public class TallerRepository {
-    // Depende de las interfaces DAO, no de las clases concretas (Inyección de Dependencias)
+
     private final EquipoDAO equipoDAO;
     private final ClienteDAO clienteDAO;
 

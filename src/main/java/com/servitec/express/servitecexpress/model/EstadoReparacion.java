@@ -1,6 +1,6 @@
 package com.servitec.express.servitecexpress.model;
 
-// Enumeración que garantiza el orden estricto de los estados del taller (C6)
+
 public enum EstadoReparacion {
     RECIBIDO("Recibido"),
     PRESUPUESTADO("Presupuestado"),
@@ -17,7 +17,7 @@ public enum EstadoReparacion {
         return etiqueta;
     }
 
-    // Avanza secuencialmente al siguiente estado válido
+
     public EstadoReparacion siguiente() {
         return switch (this) {
             case RECIBIDO -> PRESUPUESTADO;

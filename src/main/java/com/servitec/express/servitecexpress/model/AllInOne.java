@@ -30,7 +30,7 @@ public class AllInOne extends Equipo {
         this.tipoAlmacenamiento = tipoAlmacenamiento.trim().toUpperCase();
     }
 
-    // C2: Base $28.000 + $20.000 si el almacenamiento es SSD
+
     @Override
     public double calcularCostoEstimado() {
         double base = 28000.0;

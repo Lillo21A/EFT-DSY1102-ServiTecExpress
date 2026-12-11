@@ -1,9 +1,9 @@
 module com.servitec.express.servitecexpress {
     requires javafx.controls;
     requires javafx.fxml;
-    requires java.sql; // Necesario para Connection, PreparedStatement y SQLException
+    requires java.sql;
 
-    // Abre los paquetes a JavaFX para inyección @FXML y lectura en TableView
+
     opens com.servitec.express.servitecexpress to javafx.fxml;
     opens com.servitec.express.servitecexpress.controller to javafx.fxml;
     opens com.servitec.express.servitecexpress.model to javafx.base;

@@ -4,7 +4,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-// Centraliza las credenciales de conexión a MySQL en XAMPP (IE 3.2.2)
+
 public class ConexionBD {
     private static final String URL = "jdbc:mysql://localhost:3306/servitec_express?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";

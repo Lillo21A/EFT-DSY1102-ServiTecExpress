@@ -15,7 +15,7 @@ public class ClienteDAOImpl implements ClienteDAO {
         List<Cliente> lista = new ArrayList<>();
         String sql = "SELECT rut, nombre_completo, telefono, correo FROM cliente ORDER BY nombre_completo";
 
-        // try-with-resources garantiza el cierre automático de Connection, PreparedStatement y ResultSet
+
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -43,13 +43,13 @@ public class ClienteDAOImpl implements ClienteDAO {
         try (Connection conn = ConexionBD.obtenerConexion();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            // Asignación parametrizada para prevenir inyección SQL (IE 3.3.1)
+
             ps.setString(1, cliente.getRut());
             ps.setString(2, cliente.getNombreCompleto());
             ps.setString(3, cliente.getTelefono());
             ps.setString(4, cliente.getCorreo());
 
-            // Verificación obligatoria de filas afectadas (IE 3.3.1)
+
             int filasAfectadas = ps.executeUpdate();
             if (filasAfectadas == 0) {
                 throw new PersistenciaException("No se pudo insertar el cliente en la base de datos.");

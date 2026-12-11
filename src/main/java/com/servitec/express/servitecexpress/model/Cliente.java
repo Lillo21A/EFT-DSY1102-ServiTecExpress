@@ -36,7 +36,7 @@ public class Cliente {
     public String getTelefono() { return telefono; }
 
     public void setTelefono(String telefono) throws ValidacionException {
-        // C4: Teléfono debe tener exactamente 9 dígitos numéricos
+
         if (telefono == null || !telefono.trim().matches("^[0-9]{9}$")) {
             throw new ValidacionException("El teléfono debe contener exactamente 9 dígitos numéricos.");
         }

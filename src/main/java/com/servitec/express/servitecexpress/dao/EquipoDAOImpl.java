@@ -13,7 +13,7 @@ public class EquipoDAOImpl implements EquipoDAO {
     @Override
     public List<Equipo> obtenerTodos() throws PersistenciaException {
         List<Equipo> equipos = new ArrayList<>();
-        // JOIN para reconstruir tanto el Equipo como su Cliente asociado en una consulta
+
         String sql = "SELECT e.*, c.nombre_completo, c.telefono, c.correo\n" +
                      "FROM equipo e\n" +
                      "INNER JOIN cliente c ON e.rut_cliente = c.rut\n" +
@@ -38,7 +38,7 @@ public class EquipoDAOImpl implements EquipoDAO {
                 String problema = rs.getString("descripcion_problema");
                 EstadoReparacion estado = EstadoReparacion.desdeTexto(rs.getString("estado"));
 
-                // Instanciación polimórfica según discriminador tipo_equipo de la BD
+
                 Equipo eq = switch (tipo) {
                     case "Notebook" -> new Notebook(
                             codigo, marca, modelo, problema, estado, cliente,
@@ -84,7 +84,7 @@ public class EquipoDAOImpl implements EquipoDAO {
             ps.setString(5, equipo.getDescripcionProblema());
             ps.setString(6, equipo.getEstado().getEtiqueta());
 
-            // Limpia columna específica antes de asignar según subclase (patrón Single Table Inheritance)
+
             ps.setNull(7, Types.VARCHAR);
             ps.setNull(8, Types.INTEGER);
             ps.setNull(9, Types.VARCHAR);
@@ -118,7 +118,7 @@ public class EquipoDAOImpl implements EquipoDAO {
 
     @Override
     public void actualizar(Equipo equipo) throws PersistenciaException {
-        // El código (PK) no se modifica (C5); se actualizan datos editables y estado
+
         String sql = "UPDATE equipo\n" +
                      "SET marca = ?, modelo = ?, descripcion_problema = ?, estado = ?,\n" +
                      "    tipo_falla = ?, horas_bateria = ?, tipo_gabinete = ?, tipo_gpu = ?,\n" +

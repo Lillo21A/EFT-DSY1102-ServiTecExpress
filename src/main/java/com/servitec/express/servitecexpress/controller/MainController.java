@@ -48,7 +48,7 @@ public class MainController {
     @FXML private TableColumn<Equipo, String> colEstado;
     @FXML private TableColumn<Equipo, String> colCosto;
 
-    // El controlador solo conoce el Repository, nunca directamente el DAO ni ConexionBD (IE 2.7.1)
+
     private final TallerRepository repository = new TallerRepository(new EquipoDAOImpl(), new ClienteDAOImpl());
     private final ObservableList<Equipo> listaEquipos = FXCollections.observableArrayList();
     private FilteredList<Equipo> listaFiltrada;
@@ -69,7 +69,7 @@ public class MainController {
         colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombreCompleto()));
         colDetalle.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getDetalleEspecifico()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado().getEtiqueta()));
-        // Invoca método polimórfico sobrecargado calcularCostoEstimado(boolean)
+
         colCosto.setCellValueFactory(c -> new SimpleStringProperty(
                 formatoCLP.format(c.getValue().calcularCostoEstimado(chkMantenimiento.isSelected()))
         ));
@@ -81,7 +81,7 @@ public class MainController {
         });
     }
 
-    // Filtrado dinámico en tiempo real sin pulsar botón (IE 2.5.1)
+
     private void configurarFiltrosDinamicos() {
         listaFiltrada = new FilteredList<>(listaEquipos, p -> true);
         txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> {
@@ -289,7 +289,7 @@ public class MainController {
         }
     }
 
-    // Apertura de vista secundaria modal con transferencia de datos entre controladores (IE 2.6.1)
+
     @FXML
     private void abrirFormularioCliente() {
         try {
@@ -305,7 +305,7 @@ public class MainController {
             modal.setScene(scene);
             modal.showAndWait();
 
-            // Recupera el cliente creado en la ventana secundaria y lo selecciona automáticamente
+
             Cliente creado = formController.getClienteCreado();
             if (creado != null) {
                 cmbCliente.setItems(FXCollections.observableArrayList(repository.listarClientes()));
@@ -323,7 +323,7 @@ public class MainController {
 
     private void cargarEquipoEnFormulario(Equipo eq) {
         txtCodigo.setText(eq.getCodigo());
-        txtCodigo.setDisable(true); // C5: El código no es modificable una vez registrado
+        txtCodigo.setDisable(true);
         cmbTipoEquipo.setValue(eq.getTipoEquipo());
         cmbTipoEquipo.setDisable(true);
         txtMarca.setText(eq.getMarca());
